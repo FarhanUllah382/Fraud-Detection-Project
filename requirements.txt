@@ -1,0 +1,20 @@
+# SpamShield AI — Python dependencies
+# Install with: pip install -r requirements.txt
+
+# Core ML & NLP
+scikit-learn>=1.3.0
+pandas>=2.0.0
+numpy>=1.24.0
+nltk>=3.8.1
+joblib>=1.3.0
+
+# API
+flask>=3.0.0
+flask-cors>=4.0.0
+
+# Optional: Deep learning models (uncomment to enable BERT/DistilBERT)
+# torch>=2.0.0
+# transformers>=4.30.0
+
+# Utilities
+tqdm>=4.65.0

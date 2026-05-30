@@ -1,0 +1,15 @@
+version: "3.9"
+
+services:
+  spamshield:
+    build: .
+    container_name: spamshield_ai
+    ports:
+      - "5000:5000"
+    volumes:
+      - ./data:/app/data        # dataset + SQLite DB persist here
+      - ./models:/app/models    # saved models persist here
+      - ./logs:/app/logs        # logs persist here
+    environment:
+      - PYTHONUNBUFFERED=1
+    restart: unless-stopped
