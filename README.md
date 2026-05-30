@@ -1,25 +1,52 @@
+<div align="center">
+
+<img src="https://img.shields.io/badge/Python-3.10+-3776AB?style=for-the-badge&logo=python&logoColor=white"/>
+<img src="https://img.shields.io/badge/scikit--learn-F7931E?style=for-the-badge&logo=scikit-learn&logoColor=white"/>
+<img src="https://img.shields.io/badge/Flask-000000?style=for-the-badge&logo=flask&logoColor=white"/>
+<img src="https://img.shields.io/badge/SQLite-003B57?style=for-the-badge&logo=sqlite&logoColor=white"/>
+<img src="https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white"/>
+<img src="https://img.shields.io/badge/NLTK-154f3c?style=for-the-badge&logo=python&logoColor=white"/>
+
 # 🛡️ SpamShield AI
 ### Advanced AI-Powered Spam, Scam & Phishing Detection System
 
-> A portfolio-quality application demonstrating Machine Learning, NLP, Software Engineering,  
-> Database Management, REST API development, Analytics, and Deployment skills.
+> A portfolio-quality desktop application that detects spam, scams, and phishing attempts  
+> using Machine Learning, NLP, REST API, database persistence, and a modern GUI —  
+> built to demonstrate full-stack AI engineering skills for internship applications.
+
+</div>
 
 ---
 
-## 📸 Features at a Glance
+## 📸 Screenshots
 
-| Feature | Details |
+### 🔍 Spam Detection — Live Analysis
+> Analyzed a fake prize scam message — **99.6% spam confidence** with suspicious signals detected in real time.
+
+![Spam Detection](docs/screenshots/detect.png)
+
+### 📊 Analytics Dashboard
+> Tracks every analyzed message with daily activity charts, spam rate, and total counts.
+
+![Analytics Dashboard](docs/screenshots/analytics.png)
+
+---
+
+## ✨ Key Features
+
+| Category | What It Does |
 |---|---|
-| **NLP Pipeline** | TF-IDF + Lowercasing, Stopword removal, Lemmatization |
-| **3 ML Models** | Naive Bayes · Logistic Regression · SVM (best auto-selected) |
-| **Explainability** | Top contributing keywords per prediction |
-| **Confidence Scores** | Spam % and Ham % for every prediction |
-| **Scam Analysis** | URL/phone/email detection + risk score 0–100 |
-| **Modern GUI** | Dark/Light mode · History · Analytics · Batch analysis |
-| **REST API** | `/predict` `/history` `/statistics` `/export` `/metrics` |
-| **Database** | SQLite — every prediction persisted with full metadata |
-| **Model Persistence** | Joblib save/load — no retraining on every startup |
-| **Docker Ready** | Single `docker-compose up` deployment |
+| 🧠 **NLP Pipeline** | TF-IDF Vectorizer · Lowercasing · Stopword removal · Lemmatization |
+| 🤖 **3 ML Models** | Naive Bayes · Logistic Regression · SVM — best model auto-selected |
+| 📊 **Confidence Scores** | Shows Spam % and Ham % for every single prediction |
+| 🔎 **Explainability** | Highlights the exact keywords that triggered the spam verdict |
+| 🚨 **Scam Analysis** | Detects URLs, shortened links, phone numbers, emails, scam phrases |
+| ⚠️ **Risk Score** | Generates a 0–100 risk score based on message content patterns |
+| 🎨 **Modern GUI** | Dark / Light mode · History panel · Analytics · Batch file analysis |
+| 🌐 **REST API** | Full Flask API with `/predict` `/history` `/statistics` `/export` |
+| 🗄️ **Database** | Every prediction saved to SQLite with timestamp + full metadata |
+| 💾 **Model Persistence** | Models saved with Joblib — no retraining on every startup |
+| 🐳 **Docker Ready** | Single `docker-compose up` deploys the full application |
 
 ---
 
@@ -27,102 +54,104 @@
 
 ```
 SpamDetector/
-├── main.py                    # Entry point
-├── requirements.txt
-├── Dockerfile
-├── docker-compose.yml
+├── main.py                        # Entry point — boots everything
+├── requirements.txt               # All Python dependencies
+├── Dockerfile                     # Container build config
+├── docker-compose.yml             # One-command deployment
 │
 ├── app/
 │   ├── core/
-│   │   ├── preprocessor.py    # NLP pipeline (TF-IDF, lemmatization…)
-│   │   └── model_manager.py   # Train / predict / explain / persist
+│   │   ├── preprocessor.py        # NLP pipeline (TF-IDF, NLTK, lemmatization)
+│   │   └── model_manager.py       # Train · predict · explain · persist
 │   │
 │   ├── api/
-│   │   └── routes.py          # Flask REST API
+│   │   └── routes.py              # Flask REST API (5 endpoints)
 │   │
 │   ├── gui/
-│   │   └── main_window.py     # Tkinter GUI (dark mode, history, charts)
+│   │   └── main_window.py         # Full Tkinter GUI (dark mode, charts, history)
 │   │
 │   └── database/
-│       └── db.py              # SQLite layer
+│       └── db.py                  # SQLite — save, query, export predictions
 │
-├── models/                    # Saved .joblib model files (auto-created)
+├── models/                        # Saved .joblib model files (auto-created)
 ├── data/
-│   ├── spam.csv               # ← Place your dataset here
-│   └── predictions.db         # Auto-created SQLite database
+│   ├── spam.csv                   # ← Place your dataset here
+│   └── predictions.db             # Auto-created SQLite database
+├── docs/
+│   └── screenshots/               # README screenshots
 └── logs/
-    └── spamshield.log         # Auto-created log file
+    └── spamshield.log             # Auto-created application log
 ```
 
 ---
 
-## ⚙️ Installation
+## ⚙️ Installation & Setup
 
-### 1. Clone / download this project
+### 1️⃣ Clone the repository
 
 ```bash
 git clone https://github.com/yourname/SpamShield-AI.git
 cd SpamShield-AI
 ```
 
-### 2. Create a virtual environment (recommended)
+### 2️⃣ Create a virtual environment
 
 ```bash
 python -m venv venv
 
-# Windows
+# Windows CMD
 venv\Scripts\activate
+
+# Windows PowerShell
+Set-ExecutionPolicy -Scope Process -ExecutionPolicy RemoteSigned
+venv\Scripts\Activate.ps1
 
 # macOS / Linux
 source venv/bin/activate
 ```
 
-### 3. Install dependencies
+### 3️⃣ Install dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
-### 4. Download the dataset
+### 4️⃣ Download the dataset
 
 Download the **SMS Spam Collection** dataset from Kaggle:  
 🔗 https://www.kaggle.com/datasets/uciml/sms-spam-collection-dataset
 
-Place the file as: `data/spam.csv`
+Place it at: `data/spam.csv`
 
 ---
 
 ## 🚀 Running the Application
 
-### GUI mode (default)
 ```bash
+# Launch GUI (default)
 python main.py
-```
 
-### GUI + REST API
-```bash
+# Launch GUI + REST API on port 5000
 python main.py --api
-```
 
-### API only (headless / server)
-```bash
+# API only — no GUI (for servers / Docker)
 python main.py --no-gui --api --port 5000
-```
 
-### Force retrain
-```bash
+# Force retrain all models from scratch
 python main.py --retrain
 ```
+
+> **First run** takes ~60 seconds to train all 3 models. Every run after that loads instantly from saved files.
 
 ---
 
 ## 🐳 Docker Deployment
 
 ```bash
-# Build and run (API-only, port 5000)
+# Build and start (API on port 5000)
 docker-compose up --build
 
-# Or manually
+# Or run manually
 docker build -t spamshield .
 docker run -p 5000:5000 -v $(pwd)/data:/app/data spamshield
 ```
@@ -133,22 +162,26 @@ docker run -p 5000:5000 -v $(pwd)/data:/app/data spamshield
 
 Base URL: `http://localhost:5000`
 
-### POST `/predict`
-Analyze a message.
+### `POST /predict` — Analyze a message
 
 **Request:**
 ```json
-{ "message": "Congratulations! You've won a £1000 prize. Click here to claim now!" }
+{
+  "message": "CONGRATULATIONS! You have won $10,000. Claim your prize at http://claim-prize-now.com"
+}
 ```
 
 **Response:**
 ```json
 {
   "prediction": "spam",
-  "confidence": { "spam": 97.3, "ham": 2.7 },
+  "confidence": {
+    "spam": 99.6,
+    "ham": 0.4
+  },
   "scam_analysis": {
     "risk_score": 82,
-    "found_phrases": ["congratulations", "click here", "claim"],
+    "found_phrases": ["you have won", "claim your prize"],
     "urls": 1,
     "short_urls": 0,
     "phones": 0,
@@ -156,50 +189,55 @@ Analyze a message.
   },
   "top_words": [
     { "word": "congratulations", "score": 0.421 },
-    { "word": "won", "score": 0.387 }
+    { "word": "won", "score": 0.387 },
+    { "word": "prize", "score": 0.341 }
   ],
   "model_used": "SVM"
 }
 ```
 
-### GET `/history`
+### `GET /history` — Fetch prediction history
 ```
-GET /history?limit=50&offset=0&search=win
+GET /history?limit=50&offset=0&search=prize
 ```
 
-### GET `/statistics`
-Returns total counts, spam rate, daily and weekly breakdown.
+### `GET /statistics` — Dashboard data
+Returns total counts, spam rate, and daily/weekly breakdown.
 
-### GET `/metrics`
+### `GET /metrics` — Model comparison
 Returns accuracy, precision, recall, F1 for all three models.
 
-### GET `/export`
-Downloads full prediction history as CSV.
+### `GET /export` — Download CSV
+Downloads full prediction history as a `.csv` file.
 
 ---
 
-## 🏆 Model Performance (typical results on SMS Spam Collection)
+## 🏆 Model Performance
+
+Tested on the SMS Spam Collection dataset (5,572 messages):
 
 | Model | Accuracy | Precision | Recall | F1-Score |
-|---|---|---|---|---|
+|---|:---:|:---:|:---:|:---:|
 | Naive Bayes | ~97.5% | ~96.8% | ~94.2% | ~95.5% |
 | Logistic Regression | ~98.4% | ~97.9% | ~96.1% | ~97.0% |
-| **SVM** | **~98.7%** | **~98.3%** | **~96.8%** | **~97.5%** |
+| ⭐ **SVM (Best)** | **~98.7%** | **~98.3%** | **~96.8%** | **~97.5%** |
 
-*SVM is typically auto-selected as the best model.*
+The best model is **automatically selected** at runtime based on F1-score.
 
 ---
 
-## 📦 Tech Stack
+## 🛠️ Tech Stack
 
-- **Python 3.10+**
-- **scikit-learn** — ML models, TF-IDF
-- **NLTK** — NLP preprocessing
-- **Tkinter** — GUI
-- **Flask** — REST API
-- **SQLite** — Database
-- **Joblib** — Model persistence
-- **Docker** — Containerisation
+| Layer | Technology |
+|---|---|
+| Language | Python 3.10+ |
+| Machine Learning | scikit-learn (NB, LR, SVM) |
+| NLP | NLTK, TF-IDF Vectorizer |
+| GUI | Tkinter |
+| REST API | Flask |
+| Database | SQLite |
+| Model Persistence | Joblib |
+| Containerisation | Docker, docker-compose |
 
 ---
 
@@ -209,4 +247,12 @@ MIT License — free to use for educational and portfolio purposes.
 
 ---
 
-*Built as an internship portfolio project demonstrating full-stack ML engineering.*
+<div align="center">
+
+*Built as a portfolio project to demonstrate Machine Learning, NLP, Software Engineering,*  
+*Database Management, API Development, and Deployment skills — for internship applications.*
+
+⭐ **Star this repo if you found it useful!**
+
+</div>
+
